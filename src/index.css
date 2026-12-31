@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #f4f8fd;
+    color: #0f172a;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    font-family: inherit;
+  }
+}
+
+/* Subtle futuristic math grid backdrop */
+.bg-math-grid {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bg-math-dots {
+  background-image: radial-gradient(rgba(13, 148, 136, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Mechanical glowing outline card — colorful static frame + lightweight gliding light waves */
+@keyframes mech-wave-right {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes mech-wave-left {
+  0% {
+    transform: translateX(320%);
+  }
+  100% {
+    transform: translateX(-110%);
+  }
+}
+
+@keyframes beam-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.question-glow-box {
+  position: relative;
+  border-radius: 1rem;
+  padding: 2.5px;
+  overflow: hidden;
+  background: linear-gradient(130deg, #0284c7 0%, #14b8a6 28%, #38bdf8 52%, #6366f1 76%, #0d9488 100%);
+  box-shadow:
+    0 10px 24px -14px rgba(2, 132, 199, 0.35),
+    0 0 0 1px rgba(14, 165, 233, 0.18);
+}
+
+.question-glow-box::before,
+.question-glow-box::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 34%;
+  height: 3.5px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+}
+
+.question-glow-box::before {
+  top: 0;
+  background: linear-gradient(90deg, transparent 0%, #ffffff 48%, #99f6e4 72%, transparent 100%);
+  animation: mech-wave-right 4.6s ease-in-out infinite;
+}
+
+.question-glow-box::after {
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, #bae6fd 35%, #ffffff 55%, transparent 100%);
+  animation: mech-wave-left 4.6s ease-in-out infinite;
+}
+
+.question-glow-box-answered {
+  background: linear-gradient(130deg, #0d9488 0%, #10b981 38%, #0ea5e9 70%, #2563eb 100%);
+}
+
+.question-glow-box-flagged {
+  background: linear-gradient(130deg, #f59e0b 0%, #fb923c 35%, #0ea5e9 72%, #14b8a6 100%);
+}
+
+.question-glow-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1rem - 2.5px);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.cover-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  will-change: transform;
+  animation: beam-sweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-glow-box,
+  .question-glow-box::before,
+  .cover-beam::after {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
